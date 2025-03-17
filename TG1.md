@@ -1,3 +1,5 @@
+
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>TG1 - Cenário de Negócio, Concepção do Sistema e Modelo de Caso de Uso</h1>
@@ -64,8 +66,11 @@ Gestor | Gerar relatórios de vendas
 <li>Se o cliente não estiver cadastrado, o vendedor pode cadastrá-lo antes de continuar a venda.</li>
 <li>Se um produto estiver sem estoque, o sistema alerta o vendedor para ajustar a venda.</li>
 </ul>
+<h3>Diagrama de Caso de Uso</h3>
 <p></p></body></html><!--EndFragment-->
 </body>
 </html>
+
+![TG1 drawio](https://github.com/user-attachments/assets/f66ddcad-0167-4912-bb4b-07d013d94078)
 
 
