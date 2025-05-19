@@ -1,50 +1,91 @@
-# Histórico de Revisões
+# TG3 - Levantamento e Especificação de Requisitos
+
+## Histórico de Revisões
 
 | Versão | Data       | Descrição                                                                      | Autor    |
 |--------|------------|--------------------------------------------------------------------------------|----------|
-| 1.1    | 01/02/2024 |TG1 - Cenário de negócio, concepção do sistema e modelo de caso de uso      | Equipe |
-| 1.2    | 10/03/2024 |TG2 - Modelagem de negócio e prototipação | Equipe   |
-| 1.3    | 29/03/2024 |TG3 - Levantamento e especificação de requisitos  | Equipe |
+| 1.1    | 01/02/2024 | TG1 - Cenário de negócio, concepção do sistema e modelo de caso de uso         | Equipe   |
+| 1.2    | 10/03/2024 | TG2 - Modelagem de negócio e prototipação                                       | Equipe   |
+| 1.3    | 29/03/2024 | TG3 - Levantamento e especificação de requisitos                               | Equipe   |
 
-
+---
 
 # Especificação de Requisitos do Sistema ERP
 
 ## Introdução
-Este documento é o repositório de todos os requisitos do sistema ERP para gerenciamento de produtos, clientes e vendas. Ele abrange os requisitos não documentados nos casos de uso, além das especificações de segurança, usabilidade, confiabilidade, desempenho e regras de negócio.
+
+Este documento é o repositório de todos os requisitos do sistema ERP para gerenciamento de produtos, clientes e vendas. Ele abrange os requisitos derivados dos casos de uso, além das especificações de segurança, usabilidade, confiabilidade, desempenho e regras de negócio.
+
+---
 
 ## Requisitos Funcionais
 
-- **RF01 - Cadastro de Produtos**
-  - Descrição: O sistema deve permitir ao Administrador cadastrar, editar e excluir produtos.
-  - Detalhes: O Administrador pode incluir informações como nome, descrição, preço e quantidade em estoque.
-  - Fonte: Caso de uso "Gerenciar Produtos"
+- **RF01 - Gerenciar Produtos**  
+  - O sistema deve permitir ao Administrador cadastrar, editar e excluir produtos no estoque.
 
-- **RF02 - Registro de Vendas**
-  - Descrição: O sistema deve permitir que o Vendedor registre uma venda e emita a nota fiscal.
-  - Detalhes: O Vendedor seleciona os produtos vendidos e o sistema calcula o total da venda automaticamente.
-  - Fonte: Caso de uso "Registrar Vendas"
+- **RF02 - Gerenciar Clientes**  
+  - O sistema deve permitir ao Administrador cadastrar e atualizar informações dos clientes.
+
+- **RF03 - Registrar Vendas**  
+  - O sistema deve permitir ao Vendedor registrar uma venda, selecionar produtos e associar a um cliente.
+
+- **RF04 - Emitir Nota Fiscal**  
+  - Após a finalização da venda, o sistema deve gerar automaticamente a nota fiscal em formato digital.
+
+- **RF05 - Gerar Relatórios de Vendas**  
+  - O sistema deve permitir ao Gestor gerar relatórios financeiros com filtros por período e produto.
+
+- **RF06 - Calcular Total da Venda**  
+  - O sistema deve calcular o valor total da venda com base na quantidade e preço dos produtos.
+
+- **RF07 - Cadastro de Novo Cliente Durante Venda**  
+  - O sistema deve permitir que o Vendedor cadastre um novo cliente no momento da venda, caso necessário.
+
+- **RF08 - Verificação de Estoque**  
+  - O sistema deve validar se os produtos informados estão disponíveis em estoque antes de concluir a venda.
+
+---
 
 ## Requisitos Não Funcionais
 
 ### Segurança
-- **RNF01 - Autenticação de Usuário**: Toda utilização requer autenticação do usuário.
-- **RNF02 - Troca de Senha**: Mensalmente, os usuários devem realizar a alteração da senha de acesso ao sistema.
-- **RNF03 - Autenticação Dupla**: Para usuários da gerência, a autenticação deve ser realizada utilizando duplo fator de verificação.
+
+- **RNF01 - Autenticação de Acesso**  
+  - O sistema deve exigir autenticação por login e senha para acesso.
+
+- **RNF02 - Perfis de Usuário**  
+  - Cada tipo de usuário (administrador, vendedor, gestor) deve ter permissões específicas no sistema.
+
+- **RNF03 - Backup de Dados**  
+  - O sistema deve realizar backups automáticos diariamente para garantir integridade dos dados.
 
 ### Usabilidade
-- **RNF04 - Visibilidade do Texto**: O cliente será capaz de ver o que está escrito em um grande monitor de vídeo do ponto de venda. O texto deve ser facilmente visível a uma distância de um metro.
-- **RNF05 - Daltonismo**: Cores associadas com formas comuns de daltonismo devem ser evitadas.
-- **RNF06 - Alertas Sonoros**: O caixa frequentemente está olhando para o cliente ou para os itens que ele está comprando. Portanto, sinais e alertas devem ser informados por sons, em vez de somente por meios visuais.
+
+- **RNF04 - Interface Responsiva**  
+  - A interface do sistema deve ser compatível com computadores e tablets utilizados na empresa.
+
+- **RNF05 - Feedback Visual e Sonoro**  
+  - O sistema deve exibir alertas visuais e emitir sons para confirmar ações críticas (ex: venda concluída, erro de estoque).
 
 ### Confiabilidade
-- **RNF07 - Recuperação de Falhas**: Se ocorrer uma falha no uso de um serviço externo (autorização de pagamentos, sistema de contabilidade, etc.), tente resolver o problema com uma solução local, como armazenar os dados e seguir em frente, para completar uma venda.
+
+- **RNF06 - Continuidade de Operação em Falha**  
+  - Em caso de falha de conexão com o servidor fiscal, o sistema deve permitir continuar a venda e emitir nota posteriormente.
 
 ### Desempenho
-- **RNF08 - Tempo de Autorização de Pagamento**: O sistema deve ser capaz de obter autorização externa de pagamento em menos de 1 minuto, em 90% das vezes.
+
+- **RNF07 - Tempo de Resposta**  
+  - O sistema deve responder a ações do usuário em no máximo 2 segundos na maioria das funcionalidades.
+
+---
 
 ## Regras de Negócio
 
-- **RBN01 - Limite de Desconto**: O sistema deve permitir um desconto máximo de 20% em cada venda. Caso o vendedor tente aplicar um desconto maior, o sistema deve gerar um alerta.
-- **RBN02 - Verificação de Estoque**: O sistema não deve permitir o registro de vendas para produtos que estão sem estoque. Caso o produto esteja esgotado, o sistema deve exibir uma mensagem de erro.
+- **RBN01 - Limite de Desconto**  
+  - O sistema deve permitir aplicar descontos de até 20%. Valores acima exigem autorização de um gestor.
 
+- **RBN02 - Estoque Insuficiente**  
+  - O sistema deve impedir a conclusão da venda se não houver estoque disponível para os produtos selecionados.
+
+- **RBN03 - Cadastro Obrigatório de Cliente**  
+  - Toda venda deve estar associada a um cliente previamente cadastrado ou registrado no momento da venda.
